@@ -1,0 +1,29 @@
+{
+  "kind": "file_report",
+  "tool": "oxilean-verify",
+  "tool_version": "0.1.7",
+  "input": "broken-proof-synthetic.ndjson",
+  "exit_code": 1,
+  "summary": {
+    "total": 3,
+    "verified": 2,
+    "unsupported": 0,
+    "rejected": 1,
+    "unsupported_reasons": {}
+  },
+  "declarations": [
+    {
+      "name": "T.a",
+      "status": "verified"
+    },
+    {
+      "name": "T.b",
+      "status": "verified"
+    },
+    {
+      "name": "T.bad",
+      "status": "rejected"
+    }
+  ],
+  "note": "Synthetic fixture: one rejected declaration is the alarm (exit 1)."
+}

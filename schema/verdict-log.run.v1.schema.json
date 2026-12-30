@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verdict-log/run/v1",
+  "title": "verdict-log/run/v1 verification run record",
+  "description": "Tool-neutral cross-checker verification run record: one CheckRun or a RunReport document. Not proof truth, not an attestation envelope.",
+  "oneOf": [
+    { "$ref": "#/$defs/check_run" },
+    { "$ref": "#/$defs/report" }
+  ],
+  "$defs": {
+    "status": {
+      "type": "string",
+      "enum": ["pass", "reject", "no_verdict", "pending", "not_run"],
+      "description": "Verdict status of a single run. no_verdict is never a rejection."
+    },
+    "cause": {
+      "type": "string",
+      "enum": ["capacity", "version_skew", "unsupported_construct", "resource_limit", "broken_input", "not_run", "operator_abort"],
+      "description": "Why a run produced no verdict. broken_input is orthogonal to reject."
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+      "description": "RFC3339 timestamp, e.g. 2026-12-28T19:22:00Z. The pattern enforces field shapes and numeric ranges (month 01-12, day 01-31, hour 00-23, minute/second 00-59, offset 00-23:00-59, no leap second); it cannot express calendar-date combinations, so the parser additionally rejects dates such as Feb 31 that are range-valid but calendar-invalid."
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checked", "total", "unit"],
+      "properties": {
+        "checked": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "pattern": "\\S" }
+      }
+    },
+    "timeline_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "event", "detail"],
+      "properties": {
+        "at": { "oneOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+        "event": { "type": "string", "minLength": 1 },
+        "detail": { "type": ["string", "null"] }
+      }
+    },
+    "check_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check", "tool", "tool_version", "started_at", "ended_at", "exit_code", "status", "cause", "coverage", "peak_mem_bytes", "diagnostic", "artifact", "artifact_digest", "timeline"],
+      "properties": {
+        "check": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "tool_version": { "type": "string", "minLength": 1 },
+        "started_at": { "oneOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+        "ended_at": { "oneOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+        "exit_code": { "type": ["integer", "null"], "minimum": -2147483648, "maximum": 2147483647 },
+        "status": { "$ref": "#/$defs/status" },
+        "cause": { "oneOf": [{ "$ref": "#/$defs/cause" }, { "type": "null" }] },
+        "coverage": { "oneOf": [{ "$ref": "#/$defs/coverage" }, { "type": "null" }] },
+        "peak_mem_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "diagnostic": { "type": ["string", "null"] },
+        "artifact": { "type": ["string", "null"] },
+        "artifact_digest": { "type": ["string", "null"], "description": "Conventionally sha256:<64 hex>" },
+        "timeline": { "type": "array", "items": { "$ref": "#/$defs/timeline_event" } },
+        "extensions": {
+          "type": "object",
+          "description": "Optional tool/gate-specific extension object. This is the single documented extension slot; unknown top-level keys are still rejected. Omitted from canonical output when absent."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "pass" } }, "required": ["status"] },
+          "then": { "properties": { "cause": { "const": null } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "reject" } }, "required": ["status"] },
+          "then": { "properties": { "cause": { "const": null } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "pending" } }, "required": ["status"] },
+          "then": { "properties": { "cause": { "const": null } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "no_verdict" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "cause": {
+                "not": { "const": null },
+                "enum": ["capacity", "version_skew", "unsupported_construct", "resource_limit", "broken_input", "operator_abort"]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "not_run" } }, "required": ["status"] },
+          "then": { "properties": { "cause": { "enum": ["not_run", "operator_abort", null] } } }
+        }
+      ]
+    },
+    "coverage_total": {
+      "type": "object",
+      "description": "Summed coverage for one unit. The cross-field invariant checked <= total (and derived percent-field consistency) cannot be expressed in JSON Schema and is enforced by the Rust parser.",
+      "additionalProperties": false,
+      "required": ["unit", "checked", "total", "runs", "percent_tenths", "percent"],
+      "properties": {
+        "unit": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "checked": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "runs": { "type": "integer", "minimum": 1 },
+        "percent_tenths": { "type": ["integer", "null"], "minimum": 0 },
+        "percent": { "type": ["string", "null"] }
+      }
+    },
+    "aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "counts", "no_verdict_causes", "rejected", "empty", "coverage"],
+      "properties": {
+        "outcome": { "type": "string", "enum": ["passed", "rejected", "incomplete"] },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pass", "reject", "no_verdict", "pending", "not_run"],
+          "properties": {
+            "pass": { "type": "integer", "minimum": 0 },
+            "reject": { "type": "integer", "minimum": 0 },
+            "no_verdict": { "type": "integer", "minimum": 0 },
+            "pending": { "type": "integer", "minimum": 0 },
+            "not_run": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "no_verdict_causes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["cause", "count"],
+            "properties": {
+              "cause": { "$ref": "#/$defs/cause" },
+              "count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "rejected": { "type": "boolean" },
+        "empty": { "type": "boolean" },
+        "coverage": { "type": "array", "items": { "$ref": "#/$defs/coverage_total" } }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$schema", "aggregate", "checks"],
+      "properties": {
+        "$schema": { "const": "verdict-log/run/v1" },
+        "aggregate": { "$ref": "#/$defs/aggregate" },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check_run" } },
+        "extensions": {
+          "type": "object",
+          "description": "Optional report-level tool/gate-specific extension object (single documented extension slot); omitted from canonical output when absent."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "$schema": "verdict-log/run/v1",
+  "description": "12 hand-built aggregation cases for the verdict-log/run/v1 aggregation rule",
+  "cases": [
+    {
+      "id": "all_pass",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "pass"
+        },
+        {
+          "status": "pass"
+        }
+      ],
+      "expected_outcome": "passed",
+      "expected_empty": false,
+      "expected_causes": []
+    },
+    {
+      "id": "single_reject",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "reject"
+        },
+        {
+          "status": "pass"
+        }
+      ],
+      "expected_outcome": "rejected",
+      "expected_empty": false,
+      "expected_causes": []
+    },
+    {
+      "id": "reject_dominates",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "no_verdict",
+          "cause": "capacity"
+        },
+        {
+          "status": "reject"
+        },
+        {
+          "status": "pending"
+        }
+      ],
+      "expected_outcome": "rejected",
+      "expected_empty": false,
+      "expected_causes": [
+        [
+          "capacity",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "declined_is_not_rejected",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "no_verdict",
+          "cause": "capacity"
+        },
+        {
+          "status": "no_verdict",
+          "cause": "version_skew"
+        }
+      ],
+      "expected_outcome": "incomplete",
+      "expected_empty": false,
+      "expected_causes": [
+        [
+          "capacity",
+          1
+        ],
+        [
+          "version_skew",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pending_only",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "pending"
+        }
+      ],
+      "expected_outcome": "incomplete",
+      "expected_empty": false,
+      "expected_causes": []
+    },
+    {
+      "id": "not_run_only",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "not_run",
+          "cause": "not_run"
+        }
+      ],
+      "expected_outcome": "incomplete",
+      "expected_empty": false,
+      "expected_causes": [
+        [
+          "not_run",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pending_and_not_run",
+      "checks": [
+        {
+          "status": "pending"
+        },
+        {
+          "status": "not_run"
+        }
+      ],
+      "expected_outcome": "incomplete",
+      "expected_empty": false,
+      "expected_causes": []
+    },
+    {
+      "id": "broken_input_is_not_reject",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "no_verdict",
+          "cause": "broken_input"
+        }
+      ],
+      "expected_outcome": "incomplete",
+      "expected_empty": false,
+      "expected_causes": [
+        [
+          "broken_input",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "broken_input_plus_reject",
+      "checks": [
+        {
+          "status": "no_verdict",
+          "cause": "broken_input"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "expected_outcome": "rejected",
+      "expected_empty": false,
+      "expected_causes": [
+        [
+          "broken_input",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "unsupported_construct",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "no_verdict",
+          "cause": "unsupported_construct"
+        }
+      ],
+      "expected_outcome": "incomplete",
+      "expected_empty": false,
+      "expected_causes": [
+        [
+          "unsupported_construct",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abort_and_resource_limit",
+      "checks": [
+        {
+          "status": "pass"
+        },
+        {
+          "status": "no_verdict",
+          "cause": "operator_abort"
+        },
+        {
+          "status": "no_verdict",
+          "cause": "resource_limit"
+        }
+      ],
+      "expected_outcome": "incomplete",
+      "expected_empty": false,
+      "expected_causes": [
+        [
+          "resource_limit",
+          1
+        ],
+        [
+          "operator_abort",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "empty_list",
+      "checks": [],
+      "expected_outcome": "incomplete",
+      "expected_empty": true,
+      "expected_causes": []
+    }
+  ]
+}

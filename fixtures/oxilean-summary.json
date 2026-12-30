@@ -1,0 +1,40 @@
+{
+  "kind": "summary",
+  "tool": "oxilean-verify",
+  "tool_version": "0.1.7",
+  "started_at": "2026-12-29T12:00:00Z",
+  "ended_at": "2026-12-29T12:45:00Z",
+  "exit_code": 0,
+  "files": [
+    {
+      "input": "slice-a.ndjson",
+      "total": 1000,
+      "verified": 1000,
+      "unsupported": 0,
+      "rejected": 0,
+      "unsupported_reasons": {},
+      "peak_memory_bytes": 1000000000
+    },
+    {
+      "input": "slice-b.ndjson",
+      "total": 2000,
+      "verified": 1990,
+      "unsupported": 10,
+      "rejected": 0,
+      "unsupported_reasons": {
+        "nested inductives": 10
+      },
+      "peak_memory_bytes": 2000000000
+    }
+  ],
+  "totals": {
+    "total": 3000,
+    "verified": 2990,
+    "unsupported": 10,
+    "rejected": 0,
+    "unsupported_reasons": {
+      "nested inductives": 10
+    }
+  },
+  "note": "Synthetic run-level Summary fixture with two files (one pass, one with unsupported nested inductives)."
+}

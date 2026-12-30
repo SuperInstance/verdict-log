@@ -1,0 +1,9 @@
+{
+  "kind": "file_report",
+  "tool": "oxilean-verify",
+  "tool_version": "0.1.7",
+  "input": "truncated-prefix.ndjson",
+  "exit_code": 2,
+  "error": "premature end of input (broken ndjson export)",
+  "note": "Synthetic fixture: broken input is orthogonal to reject (exit 2, never rejected)."
+}

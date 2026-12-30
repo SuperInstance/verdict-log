@@ -1,0 +1,17 @@
+{
+  "kind": "file_report",
+  "tool": "oxilean-verify",
+  "tool_version": "0.1.7",
+  "input": "heavy-declarations-synthetic.ndjson",
+  "exit_code": 0,
+  "summary": {
+    "total": 1000,
+    "verified": 992,
+    "unsupported": 8,
+    "rejected": 0,
+    "unsupported_reasons": {
+      "resource limit": 8
+    }
+  },
+  "note": "Synthetic fixture modeled on OxiLean README: eight heavy declarations hit the per-declaration fuel/timeout budget under default limits and are reported unsupported by name. The adapter maps this named bucket to cause resource_limit, not to a rejection."
+}

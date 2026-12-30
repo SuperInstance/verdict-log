@@ -1,0 +1,21 @@
+{
+  "kind": "file_report",
+  "tool": "oxilean-verify",
+  "tool_version": "0.1.7",
+  "input": "mathlib-slice-28832.ndjson",
+  "format": "lean4export 3.1.0",
+  "started_at": "2026-12-29T11:00:00Z",
+  "ended_at": "2026-12-29T11:12:00Z",
+  "exit_code": 0,
+  "summary": {
+    "total": 28832,
+    "verified": 27523,
+    "unsupported": 1309,
+    "rejected": 0,
+    "unsupported_reasons": {
+      "nested inductives": 4,
+      "depends on unsupported": 1305
+    }
+  },
+  "note": "Synthetic fixture modeled on documented Mathlib slice: 27,523 verified, 1,309 unsupported (4 nested inductive types + 1,305 dependents), 0 rejected."
+}

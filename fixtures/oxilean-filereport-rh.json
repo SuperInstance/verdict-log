@@ -1,0 +1,20 @@
+{
+  "kind": "file_report",
+  "tool": "oxilean-verify",
+  "tool_version": "0.1.7",
+  "input": "compact-solution.ndjson",
+  "format": "lean4export 3.1.0",
+  "started_at": "2026-12-29T10:00:00Z",
+  "ended_at": "2026-12-29T10:35:38Z",
+  "duration_ms": 2138000,
+  "peak_memory_bytes": 14173392077,
+  "exit_code": 0,
+  "summary": {
+    "total": 204583,
+    "verified": 204583,
+    "unsupported": 0,
+    "rejected": 0,
+    "unsupported_reasons": {}
+  },
+  "note": "Synthetic fixture modeled on OxiLean README documented RH/GRH result: 204,583 declarations verified, 35m38s, 13.2 GiB peak, 1 thread. Field names are a realistic synthetic schema, not a byte-exact OxiLean dump."
+}
