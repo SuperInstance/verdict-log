@@ -21,7 +21,6 @@ autoexamples = false
 autotests = false
 autobenches = false
 description = "Tool-neutral verification-run record schema (verdict-log/run/v1), aggregation, coverage accounting and adapters"
-repository = "https://github.com/SuperInstance/verdict-log"
 homepage = "https://crates.io/crates/verdict-log"
 documentation = "https://docs.rs/verdict-log"
 readme = "README.md"
@@ -37,6 +36,7 @@ categories = [
     "command-line-utilities",
 ]
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/verdict-log"
 
 [features]
 default = ["std"]
