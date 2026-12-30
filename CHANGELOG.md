@@ -5,6 +5,11 @@ All notable changes to `verdict-log` are recorded here. Format loosely follows
 release candidate and has not been published. Claims are labelled `[proved]`,
 `[measured]`, `[design]`, `[inferred]`, `[unverified]`.
 
+## [0.1.3] - 2026-12-30
+
+### Changed
+- Metadata only: add `repository` (GitHub) and `homepage` (crates.io) links; no code changes.
+
 ## [0.1.2] - 2026-12-30
 
 ### Changed
