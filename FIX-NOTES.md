@@ -3,8 +3,8 @@
 Fix worker pass over `gln-crates/stage3/verdict-log/` addressing every confirmed
 defect from the expertise-first reviews (`rev-gpu-numerics.md` and
 `rev-coverage-schema.md`), plus the safe fold-in of the Stage-4 `coverage-unit`
-`Ratio`/coverage arithmetic and `lint_claim` surfaces. Publication remains HELD
-by the orchestrator.
+`Ratio`/coverage arithmetic and `lint_claim` surfaces. That session held
+publication. The crate was subsequently published on crates.io.
 
 Scope: only files under this crate were modified. Review reports, scratch, other
 crates, docs, and inputs were left untouched.

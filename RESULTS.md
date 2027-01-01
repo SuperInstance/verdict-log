@@ -229,8 +229,9 @@ All 12 match their expected outcome/empty/causes in `tests/aggregation_cases.rs`
     copies (tested identical output). [proved]
 13. **JSON subset excludes floats** deliberately (integer `percent_tenths` + string `percent`)
     so canonical output is platform independent. [design]
-14. **`publish = false`** for the prototype; crates.io name availability was verified by Stage-2 M4
-    (2026-12-29) [unverified at publish time, not re-checked here].
+14. The prototype session set **`publish = false`**; crates.io name availability was verified by Stage-2 M4
+    (2026-12-29) [unverified at that session, not re-checked there]. The crate was subsequently
+    published on crates.io; max version at this prose correction is 0.1.4. [verified-by-fetch]
 15. **MSRV:** `rust-version = "1.85"` is declared for edition 2024, but only rustc/cargo 1.99.1 was
     available here; building on 1.85 was not tested. [unverified]
 16. **Sutherland audit is a secondary source.** The fixture copies are from `inputs/sutherland-audit.md` and

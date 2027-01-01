@@ -1,9 +1,17 @@
 # Changelog
 
 All notable changes to `verdict-log` are recorded here. Format loosely follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this crate is a Stage-3
-release candidate and has not been published. Claims are labelled `[proved]`,
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The crate is published
+on crates.io. Claims are labelled `[proved]`,
 `[measured]`, `[design]`, `[inferred]`, `[unverified]`.
+
+## [0.1.5] - 2027-01-01
+
+### Changed
+- RESULTS.md, CHANGELOG.md, and FIX-NOTES.md: present-tense "not published" /
+  `publish = false` claims are corrected. The crate was subsequently published
+  on crates.io. Dated 0.1.0 changelog history is unchanged. The prototype-session
+  MSRV 1.85 unverified note stays as history of that session. No code change.
 
 ## [0.1.3] - 2026-12-30
 

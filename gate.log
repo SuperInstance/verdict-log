@@ -1,0 +1,270 @@
+ROOTGATE verdict-log msrv=1.85.0 feat=none src=/home/proart/tmp/wt-grok5-prose/.research-cache/rnd/prose/verdict-log
+--- prereg sidecars
+--- prereg md hashes
+=== stable_test
+   Compiling verdict-log v0.1.5 (/home/proart/tmp/rootgate/verdict-log)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.43s
+     Running unittests src/lib.rs (target/debug/deps/verdict_log-8620276823a589d9)
+
+running 7 tests
+test adapter::sutherland::tests::gb_multiplication_overflow_is_none ... ok
+test adapter::sutherland::tests::non_ascii_timestamp_cells_do_not_panic ... ok
+test adapter::sutherland::tests::prose_window_slicing_is_char_boundary_safe ... ok
+test digest::tests::sha256_known_vectors ... ok
+test json::tests::depth_limit_is_exactly_max_depth ... ok
+test json::tests::rejects_floats_and_duplicates ... ok
+test json::tests::parses_and_escapes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/verdict-log.rs (target/debug/deps/verdict_log-02dbcd45a0f8f201)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adapters.rs (target/debug/deps/adapters-7352aa7e2f92b267)
+
+running 8 tests
+test oxilean_broken_input_is_not_reject ... ok
+test oxilean_pass_file_report ... ok
+test oxilean_inline_digest_declarations_and_errors ... ok
+test oxilean_rejected_is_the_alarm ... ok
+test oxilean_auto_parse_jsonl_and_array ... ok
+test oxilean_resource_limit_bucket_distinguished ... ok
+test oxilean_summary_expands_files ... ok
+test oxilean_unsupported_maps_to_construct_cause ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aggregation_cases.rs (target/debug/deps/aggregation_cases-1da501121b074a8a)
+
+running 3 tests
+test declined_never_rejected_and_reject_dominates ... ok
+test empty_list_is_never_a_vacuous_pass ... ok
+test twelve_aggregation_cases ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-e0730f46ca777ad8)
+
+running 5 tests
+test validate_accepts_golden_fixtures ... ok
+test aggregate_golden_jsonl_and_text ... ok
+test help_and_version ... ok
+test stdin_pipeline_and_invalid_inputs ... ok
+test emit_matches_golden_and_adapters ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/golden_audit.rs (target/debug/deps/golden_audit-aec896fa543c51b2)
+
+running 8 tests
+test golden_aggregate_coverage_sum_and_ratio ... ok
+test golden_pass_rows_versions_timestamps_and_digests ... ok
+test eight_check_table_from_markdown_and_flattened_text ... ok
+test golden_eight_check_counts_and_outcome ... ok
+test golden_two_no_verdicts_carry_capacity_and_coverage ... ok
+test golden_pending_comparator_and_memory ... ok
+test golden_version_skew_supplementary_runs ... ok
+test golden_emitted_fixtures_are_byte_identical ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/outside_triage.rs (target/debug/deps/outside_triage-d0dbc757be9cec07)
+
+running 3 tests
+test f11_sha256_artifact_digest_helper ... ok
+test f9_timeline_builders_and_checkrun_constructors ... ok
+test f11_extensions_slot_roundtrips_at_check_and_report_level ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/probe.rs (target/debug/deps/probe-c806a31f9ffeb72b)
+
+running 1 test
+test ratio_and_lint_exports ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/regressions.rs (target/debug/deps/regressions-e14832311a988413)
+
+running 19 tests
+test aggregate_rejects_inconsistent_blocks ... ok
+test aggregate_rejects_unrepresentable_coverage_sum ... ok
+test check_run_requires_all_14_keys_and_rejects_null_timeline ... ok
+test coverage_total_rejects_checked_gt_total_and_zero_runs ... ok
+test exact_ratio_distinguishes_near_one ... ok
+test lint_claim_flags_missing_metadata ... ok
+test document_and_report_reject_unrepresentable_runs ... ok
+test oxilean_empty_and_malformed_summaries_error ... ok
+test oxilean_parse_empty_array_errors ... ok
+test oxilean_summary_contradicting_declarations_errors ... ok
+test oxilean_top_level_counts_contradict_declarations_errors ... ok
+test oxilean_summary_files_totals_and_error_are_enforced ... ok
+test ratio_percent_tenths_rejects_checked_gt_total ... ok
+test oxilean_unsupported_reasons_reconcile ... ok
+test status_counts_total_saturates_and_parse_rejects_overflow ... ok
+test whitespace_only_unit_rejected ... ok
+test timestamp_validator_accepts_valid ... ok
+test timestamp_validator_rejects_malformed ... ok
+test schema_timestamp_pattern_tightens_ranges ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/schema_roundtrip.rs (target/debug/deps/schema_roundtrip-388add763418cd7e)
+
+running 6 tests
+test check_run_roundtrip_and_key_order_stability ... ok
+test coverage_edges_and_schema_file ... ok
+test strict_validation_errors ... ok
+test tampered_report_aggregate_is_rejected ... ok
+test document_parse_variants ... ok
+test report_roundtrip_and_key_order_stability ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests verdict_log
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+stable_test_EXIT=0
+=== msrv_test
+   Compiling verdict-log v0.1.5 (/home/proart/tmp/rootgate/verdict-log)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.87s
+     Running unittests src/lib.rs (target/debug/deps/verdict_log-0d337845df5d8ec2)
+
+running 7 tests
+test adapter::sutherland::tests::prose_window_slicing_is_char_boundary_safe ... ok
+test adapter::sutherland::tests::gb_multiplication_overflow_is_none ... ok
+test adapter::sutherland::tests::non_ascii_timestamp_cells_do_not_panic ... ok
+test digest::tests::sha256_known_vectors ... ok
+test json::tests::parses_and_escapes ... ok
+test json::tests::rejects_floats_and_duplicates ... ok
+test json::tests::depth_limit_is_exactly_max_depth ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/verdict-log.rs (target/debug/deps/verdict_log-608c739b823372f7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adapters.rs (target/debug/deps/adapters-98ccd6a42899b5c8)
+
+running 8 tests
+test oxilean_broken_input_is_not_reject ... ok
+test oxilean_inline_digest_declarations_and_errors ... ok
+test oxilean_pass_file_report ... ok
+test oxilean_auto_parse_jsonl_and_array ... ok
+test oxilean_summary_expands_files ... ok
+test oxilean_unsupported_maps_to_construct_cause ... ok
+test oxilean_resource_limit_bucket_distinguished ... ok
+test oxilean_rejected_is_the_alarm ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aggregation_cases.rs (target/debug/deps/aggregation_cases-6d46c959ec73e60f)
+
+running 3 tests
+test empty_list_is_never_a_vacuous_pass ... ok
+test declined_never_rejected_and_reject_dominates ... ok
+test twelve_aggregation_cases ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-59c723cbbbee222d)
+
+running 5 tests
+test validate_accepts_golden_fixtures ... ok
+test aggregate_golden_jsonl_and_text ... ok
+test help_and_version ... ok
+test stdin_pipeline_and_invalid_inputs ... ok
+test emit_matches_golden_and_adapters ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/golden_audit.rs (target/debug/deps/golden_audit-a79277abd94199ca)
+
+running 8 tests
+test golden_aggregate_coverage_sum_and_ratio ... ok
+test golden_eight_check_counts_and_outcome ... ok
+test golden_pass_rows_versions_timestamps_and_digests ... ok
+test golden_pending_comparator_and_memory ... ok
+test golden_two_no_verdicts_carry_capacity_and_coverage ... ok
+test eight_check_table_from_markdown_and_flattened_text ... ok
+test golden_emitted_fixtures_are_byte_identical ... ok
+test golden_version_skew_supplementary_runs ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/outside_triage.rs (target/debug/deps/outside_triage-55434a1228be3e19)
+
+running 3 tests
+test f11_sha256_artifact_digest_helper ... ok
+test f9_timeline_builders_and_checkrun_constructors ... ok
+test f11_extensions_slot_roundtrips_at_check_and_report_level ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/probe.rs (target/debug/deps/probe-d11c25c20848545e)
+
+running 1 test
+test ratio_and_lint_exports ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/regressions.rs (target/debug/deps/regressions-55beb227e16b2aec)
+
+running 19 tests
+test aggregate_rejects_inconsistent_blocks ... ok
+test aggregate_rejects_unrepresentable_coverage_sum ... ok
+test document_and_report_reject_unrepresentable_runs ... ok
+test exact_ratio_distinguishes_near_one ... ok
+test lint_claim_flags_missing_metadata ... ok
+test coverage_total_rejects_checked_gt_total_and_zero_runs ... ok
+test check_run_requires_all_14_keys_and_rejects_null_timeline ... ok
+test oxilean_parse_empty_array_errors ... ok
+test oxilean_empty_and_malformed_summaries_error ... ok
+test oxilean_summary_contradicting_declarations_errors ... ok
+test oxilean_summary_files_totals_and_error_are_enforced ... ok
+test oxilean_top_level_counts_contradict_declarations_errors ... ok
+test oxilean_unsupported_reasons_reconcile ... ok
+test ratio_percent_tenths_rejects_checked_gt_total ... ok
+test status_counts_total_saturates_and_parse_rejects_overflow ... ok
+test schema_timestamp_pattern_tightens_ranges ... ok
+test timestamp_validator_accepts_valid ... ok
+test whitespace_only_unit_rejected ... ok
+test timestamp_validator_rejects_malformed ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/schema_roundtrip.rs (target/debug/deps/schema_roundtrip-e9f5db814e36018b)
+
+running 6 tests
+test check_run_roundtrip_and_key_order_stability ... ok
+test coverage_edges_and_schema_file ... ok
+test strict_validation_errors ... ok
+test document_parse_variants ... ok
+test tampered_report_aggregate_is_rejected ... ok
+test report_roundtrip_and_key_order_stability ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests verdict_log
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+msrv_test_EXIT=0
+=== clippy1101
+    Checking verdict-log v0.1.5 (/home/proart/tmp/rootgate/verdict-log)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.87s
+clippy1101_EXIT=0
+=== fmt
+fmt_EXIT=0
+SUMMARY verdict-log feat=none stable=0 msrv=0 clippy=0 fmt=0 prereg=0
